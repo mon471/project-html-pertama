@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game Tebak Angka</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+      animation: muncul 0.6s ease;
+    }
+
+    @keyframes muncul {
+      from {
+        transform: scale(0.7);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      margin-top: 10px;
+      outline: none;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #007bff;
+      transform: scale(1.05);
+    }
+
+    #hasil {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .reset {
+      background: #ff6b6b;
+    }
+
+    .reset:hover {
+      background: #ff3b3b;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎮 Tebak Angka</h1>
+    <p>Angka 1 - 10</p>
+
+    <input type="number" id="tebakan" placeholder="Masukkan angka...">
+    <br>
+    <button onclick="cek()">Tebak</button>
+    <button class="reset" onclick="ulang()">Reset</button>
+
+    <p id="hasil"></p>
+  </div>
+
+  <script>
+    let angka = Math.floor(Math.random() * 10) + 1;
+
+    function cek() {
+      let tebakan = document.getElementById("tebakan").value;
+      let hasil = document.getElementById("hasil");
+
+      if (tebakan == angka) {
+        hasil.innerHTML = "🎉 Benar!";
+      } else {
+        hasil.innerHTML = "❌ Salah!";
+      }
+    }
+
+    function ulang() {
+      angka = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("hasil").innerHTML = "";
+      document.getElementById("tebakan").value = "";
+    }
+  </script>
+
+</body>
+</html>
